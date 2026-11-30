@@ -2,13 +2,13 @@
 
 ![Hangul Desk Coach: strokes draw themselves on the practice sheet, then all 8 letters are checked off (Lens Studio Interactive Preview)](docs/readme_hero.gif)
 
-<sub>Recorded in Lens Studio Interactive Preview. The hand is LEAF's simulated pinch.</sub>
+<sub>Recorded in Lens Studio Interactive Preview. The hand is LEAF's simulated pinch. · [Full 76 s demo on YouTube](https://youtu.be/YKSn9cbpAKU)</sub>
 
 Learn to write Korean consonants with a real pen on real paper. The Lens lays a practice box on your sheet and draws each stroke in order, at the size you should write it, so your hands stay on the pen and your eyes stay on the paper.
 
 Built for **Learn AR with SPECS (Round 2)** on Devpost.
 
-- Demo video (YouTube): `<add link>`
+- Demo video (YouTube): https://youtu.be/YKSn9cbpAKU
 - Planning doc: [`devpost/design-brief.md`](devpost/design-brief.md) (written with the Devpost Learn `plan-lens` skill)
 
 ## What it does
