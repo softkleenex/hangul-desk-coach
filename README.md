@@ -37,7 +37,7 @@ Built for **Learn AR with SPECS (Round 2)** on Devpost.
 Not verified yet:
 - `hdc-ik-reach` (an extra scenario, not a done criterion) **fails**. It moves the simulated hand through LEAF 2.0.2's inverse-kinematics path, which we believe cannot drive the hand interactor of the older SIK 2.0 in this project. The same button passes with a direct hand pinch. This is our reading of the failure, not a confirmed cause.
 - The chime is checked by a play counter and the assigned audio track, not by listening to it.
-- The "All 8 done" message after the last letter (ㅇ) is in the code but has no LEAF test.
+- The "All 8 done" message after the last letter (ㅇ) has no LEAF test. It was checked by eye in Interactive Preview (all 8 letters done with preview touches, 2026-12-01): it appears, but the card overlaps the letter and its title has low contrast.
 - Comfort on real glasses (content at ~50 cm, picker near the edge of the SPECS field of view) is untested; no SPECS device was used.
 
 ## Run it
