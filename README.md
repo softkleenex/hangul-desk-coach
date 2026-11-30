@@ -32,13 +32,21 @@ Built for **Learn AR with SPECS (Round 2)** on Devpost.
 | 4 | Pinching ㅁ in the letter picker loads ㅁ, and "Next stroke" then shows its 3 strokes in order | `hdc-c4-pick-mieum` | PASS |
 | 5 | After the last stroke, pinching "I wrote it" plays a chime, checks the letter in the picker, and loads the next letter | `hdc-c5-wrote-it` | PASS |
 
-**5 of 5 done criteria pass.** The scenarios press the real buttons with simulated pinches; `hdc-c5` also has one logic-only guard (calling `iWroteIt()` before the last stroke must be refused), marked as such in its log.
+**5 of 5 done criteria pass** (re-run on 2026-12-01 after the readability fixes below). The scenarios press the real buttons with simulated pinches; `hdc-c5` also has one logic-only guard (calling `iWroteIt()` before the last stroke must be refused), marked as such in its log.
 
 Not verified yet:
 - `hdc-ik-reach` (an extra scenario, not a done criterion) **fails**. It moves the simulated hand through LEAF 2.0.2's inverse-kinematics path, which we believe cannot drive the hand interactor of the older SIK 2.0 in this project. The same button passes with a direct hand pinch. This is our reading of the failure, not a confirmed cause.
 - The chime is checked by a play counter and the assigned audio track, not by listening to it.
-- The "All 8 done" message after the last letter (ㅇ) has no LEAF test. It was checked by eye in Interactive Preview (all 8 letters done with preview touches, 2026-12-01): it appears, but the card overlaps the letter and its title has low contrast.
+- The "All 8 done" message after the last letter (ㅇ) is not a done criterion. An extra scenario, `hdc-visual-completion`, passes, and a full run through all 8 letters in Interactive Preview shows the message above the letter box (checked by eye on 2026-12-01).
 - Comfort on real glasses (content at ~50 cm, picker near the edge of the SPECS field of view) is untested; no SPECS device was used.
+
+## Design fixes after judging in the preview
+A frame-by-frame check of the preview (2026-12-01) found readability problems. The fixes were given to CLAD as design notes, and the tests were re-run:
+- Button labels wrapped mid-word ("Nex / t / stro"). They now fit on one line.
+- Letter-picker glyphs and the sound-hint label had too little contrast. They are now darker and larger.
+- The stroke-start numbers were tiny. They are now larger amber numbers. In ㄷ, ㄹ and ㅁ two strokes start at the same point, so two numbers can sit close together.
+- "I wrote it" now visibly lights up after the last stroke.
+- The completion card covered the letter. It now sits above the letter box with dark text, and the last check mark is visible.
 
 ## Run it
 1. Open `HangulDeskCoach.esproj` in Lens Studio 5.23.2 (the project uses SIK/UI Kit 2.0 and LEAF 2.0.2, which do not load in 5.25's InteractionKit 4.0 line).

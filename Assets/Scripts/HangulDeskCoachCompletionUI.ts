@@ -17,7 +17,6 @@ import {FlexAlign, FlexDirection, FlexJustify} from "SpectaclesUIKit.lspkg/Scrip
 import {IMAGE_MATERIAL_ASSET} from "SpectaclesUIKit.lspkg/Scripts/Utility/Assets"
 import {
   LAYER_Z,
-  UI_COLORS,
   applyFontRecursive,
   createLabel,
   createLightBacking,
@@ -25,14 +24,19 @@ import {
   setLocalZ
 } from "./UIKitHelpers"
 
-const PANEL_SIZE = new vec2(14, 5)
-const PANEL_RADIUS = 0.6
-const PADDING = 0.8
-const GAP = 0.8
-const ICON_SIZE = 2.5
+// Compact card that sits between the letter box and the button row (never over the strokes).
+const PANEL_SIZE = new vec2(12, 3.2)
+const PANEL_RADIUS = 0.5
+const PADDING = 0.6
+const GAP = 0.6
+const ICON_SIZE = 1.8
 const TEXT_COLUMN_W = PANEL_SIZE.x - PADDING * 2 - ICON_SIZE - GAP // 9.1 cm
-const TITLE_H = 1.9
-const SUBTITLE_H = 1.4
+const TITLE_H = 1.3
+const SUBTITLE_H = 0.9
+// Dark text on a near-opaque cream card (title was white on white).
+const CARD_FILL = new vec4(0.99, 0.97, 0.92, 0.96)
+const TITLE_COLOR = new vec4(0.2, 0.2, 0.2, 1)
+const SUBTITLE_COLOR = new vec4(0.1, 0.5, 0.28, 1)
 const TEXT_COLUMN_H = TITLE_H + SUBTITLE_H + 0.2
 
 @component
@@ -80,7 +84,8 @@ export class HangulDeskCoachCompletionUI extends BaseScriptComponent {
     const panel = findOrCreateChild(root, "Panel")
     this.panel = panel
 
-    createLightBacking(panel, PANEL_SIZE, PANEL_RADIUS)
+    const card = createLightBacking(panel, PANEL_SIZE, PANEL_RADIUS)
+    card.backgroundColor = CARD_FILL
 
     const content = findOrCreateChild(panel, "Content")
     setLocalZ(content, LAYER_Z)
@@ -109,7 +114,7 @@ export class HangulDeskCoachCompletionUI extends BaseScriptComponent {
       const image = iconObj.createComponent("Component.Image") as Image
       image.mainMaterial = IMAGE_MATERIAL_ASSET.clone()
       image.mainPass.baseTex = iconTex
-      image.mainPass.baseColor = UI_COLORS.mint
+      image.mainPass.baseColor = SUBTITLE_COLOR
       image.stretchMode = StretchMode.Stretch
       iconObj.getTransform().setLocalScale(new vec3(ICON_SIZE, ICON_SIZE, 1))
       const iconItem = iconObj.createComponent(FlexItem.getTypeName()) as FlexItem
@@ -143,7 +148,7 @@ export class HangulDeskCoachCompletionUI extends BaseScriptComponent {
       "CompletionTitle",
       this.title,
       44,
-      UI_COLORS.text,
+      TITLE_COLOR,
       new vec2(TEXT_COLUMN_W, TITLE_H),
       font
     )
@@ -152,7 +157,7 @@ export class HangulDeskCoachCompletionUI extends BaseScriptComponent {
       "CompletionSubtitle",
       this.subtitle,
       32,
-      UI_COLORS.mint,
+      SUBTITLE_COLOR,
       new vec2(TEXT_COLUMN_W, SUBTITLE_H),
       font
     )

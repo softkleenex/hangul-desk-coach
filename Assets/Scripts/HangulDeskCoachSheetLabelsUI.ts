@@ -4,9 +4,14 @@
 // pool root (4 small amber number labels). No backing plate: the sheet is the backing.
 // Passive view: renders what is pushed, emits no events, holds no domain state.
 
-import {UI_COLORS, LAYER_Z, createLabel, findDirectChild, findSceneObjectByName, applyFontRecursive} from "./UIKitHelpers"
+import {LAYER_Z, createLabel, findDirectChild, findSceneObjectByName, applyFontRecursive} from "./UIKitHelpers"
 
 const STROKE_SLOT_COUNT = 4
+// Sound hint: warm brown-grey on the cream sheet (#8A7A60).
+const SOUND_HINT_COLOR = new vec4(0.541, 0.478, 0.376, 1)
+// Stroke numbers: ~1.2 cm tall, bold (outline), dark amber so they read on the cream sheet.
+const STROKE_NUMBER_COLOR = new vec4(0.72, 0.42, 0.02, 1)
+const STROKE_NUMBER_RECT_CM = 1.6
 
 @component
 export class HangulDeskCoachSheetLabelsUI extends BaseScriptComponent {
@@ -79,7 +84,7 @@ export class HangulDeskCoachSheetLabelsUI extends BaseScriptComponent {
     const font = this.hangulFont ?? null
 
     // Sound hint label (12 x 2 cm), LAYER_Z above the sheet.
-    this.soundHintText = this.getOrCreateLabel(root, "SoundHintText", this.pendingSoundHint, 38, UI_COLORS.text, new vec2(12, 2), font)
+    this.soundHintText = this.getOrCreateLabel(root, "SoundHintText", this.pendingSoundHint, 48, SOUND_HINT_COLOR, new vec2(13, 2.4), font)
     this.placeAtLayer(this.soundHintText.getSceneObject(), 0, 0)
 
     // Stroke number pool on the sibling root.
@@ -91,7 +96,14 @@ export class HangulDeskCoachSheetLabelsUI extends BaseScriptComponent {
       print("[HangulDeskCoachSheetLabelsUI] StrokeNumbers root not found; stroke numbers disabled (no-ops).")
     } else {
       for (let i = 0; i < STROKE_SLOT_COUNT; i++) {
-        const text = this.getOrCreateLabel(poolRoot, "StrokeNumber_" + i, "", 40, UI_COLORS.amber, new vec2(1.2, 1.2), font)
+        // ~1.2 cm digit height (sound hint: size 48 ≈ 0.7 cm cap). Overflow, not Shrink, so the
+        // 1.6 cm rect never scales the digit down.
+        const text = this.getOrCreateLabel(poolRoot, "StrokeNumber_" + i, "", 165, STROKE_NUMBER_COLOR, new vec2(STROKE_NUMBER_RECT_CM, STROKE_NUMBER_RECT_CM), font)
+        text.horizontalOverflow = HorizontalOverflow.Overflow
+        text.verticalOverflow = VerticalOverflow.Overflow
+        text.outlineSettings.enabled = true
+        text.outlineSettings.size = 0.12
+        text.outlineSettings.fill.color = STROKE_NUMBER_COLOR
         const obj = text.getSceneObject()
         this.placeAtLayer(obj, 0, 0)
         obj.enabled = false

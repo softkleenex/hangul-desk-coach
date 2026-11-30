@@ -46,7 +46,7 @@ export const Y_LAYERS = {
 };
 
 /** Stroke number label offset from its start dot, toward -x and -z (up-left on the sheet). */
-export const STROKE_NUMBER_OFFSET_CM = 0.7;
+export const STROKE_NUMBER_OFFSET_CM = 1.1; // per axis (-x,-z): number sits just outside the 0.45 cm start dot
 
 /** Maximum stroke-number labels in the SheetLabels pool. */
 export const STROKE_NUMBER_POOL = 4;

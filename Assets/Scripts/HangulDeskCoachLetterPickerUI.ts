@@ -24,7 +24,13 @@ const GAP_CM = 0.5
 const MARGIN_CM = 1
 const GRID_W = COLUMNS * CELL_CM + (COLUMNS - 1) * GAP_CM // 8.5
 const GRID_H = ROWS * CELL_CM + (ROWS - 1) * GAP_CM // 17.5
-const LETTER_TEXT_SIZE = 48
+const LETTER_TEXT_SIZE = 96
+// Readable on the light cells: dark grey glyphs (#555), darker on hover/press,
+// and a dark-green check mark (theme default tints are white on white).
+const GLYPH_COLOR = new vec4(0.333, 0.333, 0.333, 1)
+const GLYPH_HOVER_COLOR = new vec4(0.2, 0.2, 0.2, 1)
+const GLYPH_INACTIVE_COLOR = new vec4(0.333, 0.333, 0.333, 0.45)
+const CHECK_TINT = new vec4(0.1, 0.55, 0.3, 1)
 const DEFAULT_LETTERS = ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ"]
 
 type Cell = {
@@ -138,6 +144,7 @@ export class HangulDeskCoachLetterPickerUI extends BaseScriptComponent {
       if (this.hangulFont) {
         ;(cellContent as any)["_font"] = this.hangulFont
       }
+      this.applyReadableColors(cellContent)
 
       const index = i
       button.onTriggerUp.add(() => this.handleCellPinched(index))
@@ -153,6 +160,21 @@ export class HangulDeskCoachLetterPickerUI extends BaseScriptComponent {
     this.built = true
     this.applyAll()
     print("[HangulDeskCoachLetterPickerUI] built " + CELL_COUNT + " letter cells")
+  }
+
+  /** Manual per-state colors (ElementContent private inputs; no public setters in UIKit 2.0.0). */
+  private applyReadableColors(content: ElementContent): void {
+    const c = content as any
+    c["_useThemeColors"] = false
+    c["_defaultTextColor"] = GLYPH_COLOR
+    c["_hoveredTextColor"] = GLYPH_HOVER_COLOR
+    c["_triggeredTextColor"] = GLYPH_HOVER_COLOR
+    c["_inactiveTextColor"] = GLYPH_INACTIVE_COLOR
+    c["_defaultIconTint"] = CHECK_TINT
+    c["_hoveredIconTint"] = CHECK_TINT
+    c["_triggeredIconTint"] = CHECK_TINT
+    c["_inactiveIconTint"] = CHECK_TINT
+    content.markColorsDirty()
   }
 
   // ─── Interaction ─────────────────────────────────────────────────────
