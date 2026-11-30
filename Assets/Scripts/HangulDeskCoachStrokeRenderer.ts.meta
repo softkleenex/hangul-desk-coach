@@ -1,0 +1,64 @@
+- !<AssetImportMetadata/a5eed467-13e2-4aa0-afde-1c58429eb051>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> f4827ec2-bdad-45e6-9423-fac205ea0f02
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> f4827ec2-bdad-45e6-9423-fac205ea0f02
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 52571807-8f5f-45f7-8621-7246aecccf3d
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/52571807-8f5f-45f7-8621-7246aecccf3d>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: c0492420-86d7-4a18-b50b-e3056c870b9f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    activeColor: false
+    ghostColor: false
+    ghostWidthCm: false
+    guideColor: false
+    lineMaterial: false
+    lineWidthCm: false
+    startDotColor: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - lineMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      ghostColor: !<Vec4> {x: 0.550000, y: 0.550000, z: 0.550000, w: 1.000000}
+      guideColor: !<Vec4> {x: 0.350000, y: 0.700000, z: 0.800000, w: 1.000000}
+      activeColor: !<Vec4> {x: 0.500000, y: 0.950000, z: 1.000000, w: 1.000000}
+      startDotColor: !<Vec4> {x: 1.000000, y: 0.800000, z: 0.400000, w: 1.000000}
+      lineWidthCm: 0.350000
+      ghostWidthCm: 0.900000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Material lineMaterial
+    - '// @input vec4 ghostColor = {0.55,0.55,0.55,1} {"widget":"color"}'
+    - '// @input vec4 guideColor = {0.35,0.7,0.8,1} {"widget":"color"}'
+    - '// @input vec4 activeColor = {0.5,0.95,1,1} {"widget":"color"}'
+    - '// @input vec4 startDotColor = {1,0.8,0.4,1} {"widget":"color"}'
+    - '// @input float lineWidthCm = 0.35 {"widget":"slider", "min":0.15, "max":1, "step":0.01}'
+    - '// @input float ghostWidthCm = 0.9 {"widget":"slider", "min":0.3, "max":1.5, "step":0.01}'

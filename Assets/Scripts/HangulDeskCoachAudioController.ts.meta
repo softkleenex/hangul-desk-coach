@@ -1,0 +1,49 @@
+- !<AssetImportMetadata/effb3c4b-aad9-4440-84ea-bf2e54553fc7>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a40f9eee-b11d-4582-9c80-a3488210dd3e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a40f9eee-b11d-4582-9c80-a3488210dd3e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8e3e42b5-a117-440c-b6fa-7380eaf3d311
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8e3e42b5-a117-440c-b6fa-7380eaf3d311>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 1499577e-8efb-4247-a61e-2bb2cb8e097e
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    chimeVolume: false
+    clickVolume: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - clickVolume: 0.500000
+      chimeVolume: 0.800000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float clickVolume = 0.5 {"widget":"slider", "min":0, "max":1, "step":0.01}'
+    - '// @input float chimeVolume = 0.8 {"widget":"slider", "min":0, "max":1, "step":0.01}'

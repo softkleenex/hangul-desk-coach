@@ -1,0 +1,47 @@
+{
+  "step": "bootstrap-ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "No skeleton step ran, so this step created the full root hierarchy from plan.spatial_layout: HangulDeskCoachRoot plus Desk, PracticeSheet, LetterBox, StrokeNumbers and HangulDeskCoachAudio, in addition to the UI surface roots.",
+    "The ThemeManager _theme is set to 'SnapOS3', not 'System3'. The installed legacy SpectaclesUIKit 2.0.0 only offers SnapOS2/SnapOS3 and defaults to SnapOS2. The UI modules use SnapOS3.",
+    "The orchestrator asked for hangulFont (LetterPicker, SoundHint, CompletionMessage) and SoundHint.strokeNumbersRoot to be wired, so they were set in the same apply and read back as bound. No other @input was wired, and HangulDeskCoachMain was not attached; both are left for bootstrap-scripts.",
+    "No ImageMaterial asset was created. CompletionUI's Component.Image uses the package's IMAGE_MATERIAL_ASSET (Packages/SpectaclesUIKit.lspkg/Materials/Image.mat), which already exists.",
+    "Built-in primitives were decoded from the mesh files. BoxMeshPreset is a 1x1x1 cm unit cube, so Desk scale is [80,2,50]. PlaneMeshPreset is a 1x1 plane in XZ with a +Y normal, so PracticeSheet scale is [15,1,21] with no rotation.",
+    "The Desk and sheet materials are Unlit: Desk (0.78,0.75,0.70) and PracticeSheet (0.98,0.96,0.90).",
+    "The project was saved with model.project.save(). project_saved is still reported by bootstrap-scripts."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "apply_errors": [],
+  "created_roots": [
+    {"name": "ThemeManager", "id": "d51f4071-96af-411f-8547-58da310db54e", "parent": null},
+    {"name": "HangulDeskCoachRoot", "id": "6064a4d6-a4fa-4bd9-8a5f-37d9480f3e16", "parent": null},
+    {"name": "Desk", "id": "a87116a1-fe94-4522-a297-d0fad0d9858f", "parent": "HangulDeskCoachRoot"},
+    {"name": "PracticeSheet", "id": "246e8a9a-64f8-45ae-9a2e-ffd608c2e33d", "parent": "HangulDeskCoachRoot"},
+    {"name": "LetterBox", "id": "cb226ee5-7006-45dd-9cee-95f2c7db56d9", "parent": "HangulDeskCoachRoot"},
+    {"name": "StrokeNumbers", "id": "081844e6-e1fd-40b1-a621-91d2a838c9d6", "parent": "HangulDeskCoachRoot"},
+    {"name": "SoundHint", "id": "1bda8f35-c258-4ea6-a491-704f07c62092", "parent": "HangulDeskCoachRoot"},
+    {"name": "ControlRow", "id": "80f8c5f5-be92-4ae7-b0da-357e056d0581", "parent": "HangulDeskCoachRoot"},
+    {"name": "LetterPicker", "id": "b4294b54-6657-4b10-b4b8-a5f7f41bd498", "parent": "HangulDeskCoachRoot"},
+    {"name": "CompletionMessage", "id": "2ba7f0d9-b7df-4f06-b9d6-3c3c6f5ec2df", "parent": "HangulDeskCoachRoot"},
+    {"name": "HangulDeskCoachAudio", "id": "7b98bcbb-5680-4b00-9fc8-cec3db1dd676", "parent": "HangulDeskCoachRoot"}
+  ],
+  "ui_components_attached": [
+    {"object": "ThemeManager", "script": "Packages/SpectaclesUIKit.lspkg/Scripts/Themes/ThemeManager.ts", "component_id": "41a7b61a-64ed-4259-955f-fccd689195d3", "inputs": {"_theme": "SnapOS3"}},
+    {"object": "SoundHint", "script": "Scripts/HangulDeskCoachSheetLabelsUI.ts", "component_id": "bad3e9b3-1381-42db-b31b-5486e24ab200", "inputs": {"strokeNumbersRoot": "StrokeNumbers", "hangulFont": "1a6cc966-261b-4500-b336-192eb5d83c99"}},
+    {"object": "ControlRow", "script": "Scripts/HangulDeskCoachControlRowUI.ts", "component_id": "c18b7849-0c9d-4174-a038-06d0cc441730"},
+    {"object": "LetterPicker", "script": "Scripts/HangulDeskCoachLetterPickerUI.ts", "component_id": "1630af10-e221-4d7e-8c4c-2641eb4a691a", "inputs": {"hangulFont": "1a6cc966-261b-4500-b336-192eb5d83c99"}},
+    {"object": "CompletionMessage", "script": "Scripts/HangulDeskCoachCompletionUI.ts", "component_id": "f3f49333-d8c3-43e4-846c-83e8afe2bf0a", "inputs": {"hangulFont": "1a6cc966-261b-4500-b336-192eb5d83c99"}}
+  ],
+  "created_assets": [
+    {"path": "Assets/Materials/HangulStrokeUnlit.mat", "id": "823a48af-ce51-4532-b8bd-dfdef8007bd0", "type": "Material", "note": "Unlit, baseColor (1,1,1,1); for StrokeRenderer.lineMaterial"},
+    {"path": "Assets/Materials/DeskWarmGrey.mat", "id": "fc9c2505-e19a-48ba-bc6a-db60d35e9678", "type": "Material"},
+    {"path": "Assets/Materials/PracticeSheetWarmWhite.mat", "id": "855b50ad-6d92-4282-8435-32bbf4b74a88", "type": "Material"},
+    {"path": "Assets/Meshes/DeskBox.mesh", "id": "58000e1c-b0ce-49a3-83b2-a71f5023fe1a", "type": "RenderMesh"},
+    {"path": "Assets/Meshes/SheetPlane.mesh", "id": "ace9eb47-64af-48d0-ade8-eb224080fcba", "type": "RenderMesh"}
+  ],
+  "screenshot_paths": [
+    "~/.claude/projects/-Volumes-samsd-workspace-v2-2026-----2026-Snap-Specs-AR-HangulDeskCoach/5cbeb172-ec5e-496c-a95c-9da5b09394d0/tool-results/mcp-lens-studio-blob-1796045398172-bui257.jpg"
+  ]
+}

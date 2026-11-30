@@ -1,0 +1,30 @@
+# BEGIN Lens Studio managed Agents-Docs block
+.mcp.json
+.cursor/mcp.json
+.vscode/mcp.json
+.codex/config.toml
+.claude/settings.local.json
+# END Lens Studio managed Agents-Docs block
+
+# Added by Lens Studio (LEAF plugin)
+leaf_plugin_settings.json
+
+# --- Added for the public repo ---
+.codex/
+.cursor/
+.vscode/mcp.json
+.env
+.env.*
+Cache/
+cache/
+Workspaces/
+Temp/
+Logs/
+*.lens
+*.lns
+*.lock
+.font_tmp/
+.icon_tmp/
+.DS_Store
+Thumbs.db
+*.swp

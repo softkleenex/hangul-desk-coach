@@ -1,0 +1,13 @@
+{
+  "step": "audit-static",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Hard Rule 3: Component.Text/UIKit imports found in Assets/Scripts/UIKitHelpers.ts (lines 7-8, 106, 130). This file is the ui step's declared shared_helper (ui.json) and is imported only by *UI.ts modules, so it counts as UI-owned. Not flagged. Non-UI scripts (Main, State, StrokeData, StrokeRenderer, AudioController, SceneContracts) have 0 hits.",
+    "Hand-rolled primitive scan of *UI.ts: 0 violations. CompletionUI L111-112 sets mainPass on a Component.Image icon (not a RenderMeshVisual BackPlate). SheetLabelsUI placeAtLayer(0,0) puts data-driven stroke-number labels at computed sheet points, not a magic-number Y label stack. No carve-out annotations used.",
+    "Assets/Materials/HangulStrokeUnlit.mat is not on disk yet. bootstrap-ui is creating it concurrently. It is an @allowUndefined @input (StrokeRenderer.lineMaterial), not a requireAsset, so it is not an issue here. audit-runtime should confirm the file exists and is wired.",
+    "Music check skipped: no music planned. SFX use play(1) one-shots, which is correct."
+  ],
+  "retries": 0,
+  "issues": []
+}

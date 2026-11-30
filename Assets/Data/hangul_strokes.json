@@ -1,0 +1,63 @@
+{
+  "description": "Stroke order for basic Hangul consonants. Coordinates are normalized 0..1 inside one square cell, x to the right, y DOWN (top-left origin). Each stroke is a polyline in drawing direction; render it as a line that grows from the first point to the last. Made for the Hangul Desk Coach lens (2026-11-30, original data by softkleenex).",
+  "coordinateSystem": { "origin": "top-left", "xRight": true, "yDown": true, "range": [0, 1] },
+  "letters": [
+    {
+      "char": "ㄱ", "name": "giyeok", "sound": "g / k",
+      "strokes": [
+        [[0.22, 0.22], [0.76, 0.22], [0.76, 0.42], [0.70, 0.62], [0.58, 0.80]]
+      ]
+    },
+    {
+      "char": "ㄴ", "name": "nieun", "sound": "n",
+      "strokes": [
+        [[0.26, 0.20], [0.26, 0.76], [0.80, 0.76]]
+      ]
+    },
+    {
+      "char": "ㄷ", "name": "digeut", "sound": "d / t",
+      "strokes": [
+        [[0.24, 0.24], [0.78, 0.24]],
+        [[0.26, 0.24], [0.26, 0.76], [0.80, 0.76]]
+      ]
+    },
+    {
+      "char": "ㄹ", "name": "rieul", "sound": "r / l",
+      "strokes": [
+        [[0.24, 0.18], [0.76, 0.18], [0.76, 0.46]],
+        [[0.24, 0.46], [0.76, 0.46]],
+        [[0.24, 0.46], [0.24, 0.80], [0.80, 0.80]]
+      ]
+    },
+    {
+      "char": "ㅁ", "name": "mieum", "sound": "m",
+      "strokes": [
+        [[0.24, 0.22], [0.24, 0.78]],
+        [[0.24, 0.22], [0.76, 0.22], [0.76, 0.78]],
+        [[0.24, 0.78], [0.76, 0.78]]
+      ]
+    },
+    {
+      "char": "ㅂ", "name": "bieup", "sound": "b / p",
+      "strokes": [
+        [[0.26, 0.18], [0.26, 0.80]],
+        [[0.74, 0.18], [0.74, 0.80]],
+        [[0.26, 0.48], [0.74, 0.48]],
+        [[0.26, 0.80], [0.74, 0.80]]
+      ]
+    },
+    {
+      "char": "ㅅ", "name": "siot", "sound": "s",
+      "strokes": [
+        [[0.50, 0.18], [0.44, 0.44], [0.32, 0.64], [0.18, 0.80]],
+        [[0.47, 0.42], [0.60, 0.62], [0.82, 0.80]]
+      ]
+    },
+    {
+      "char": "ㅇ", "name": "ieung", "sound": "silent / ng",
+      "strokes": [
+        [[0.50, 0.20], [0.37, 0.24], [0.27, 0.35], [0.23, 0.50], [0.27, 0.65], [0.37, 0.76], [0.50, 0.80], [0.63, 0.76], [0.73, 0.65], [0.77, 0.50], [0.73, 0.35], [0.63, 0.24], [0.50, 0.20]]
+      ]
+    }
+  ]
+}

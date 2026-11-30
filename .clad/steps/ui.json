@@ -1,0 +1,37 @@
+{
+  "step": "ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Project is on the LEGACY package line: SpectaclesUIKit 2.0.0 + SpectaclesInteractionKit 2.0.0 (legacy names). Imports use SpectaclesUIKit.lspkg/... and SpectaclesInteractionKit.lspkg/...; theme name is 'SnapOS3' (not 'System3'). references/uikit-4.0.md applied as design contract only, translated to the 2.0.0 declarations.",
+    "Checked-in UIKitHelpers.ts snapshot NOT copied (version gate failed: legacy 2.0.0 packages, Lens Studio version unknown). Assets/Scripts/UIKitHelpers.ts is a new project-local helper authored against 2.0.0 (createChild, findOrCreateChild, findSceneObjectByName, createLightBacking, createLabel, applyFontRecursive, UI_COLORS, LAYER_Z).",
+    "Hangul font: the FontSelector MCP tool is not exposed in this session, so no Korean font was imported. Every module that shows Hangul (LetterPicker, SheetLabels, Completion) has an optional '@input hangulFont: Font' and uses the system default font when it is unset. Whether ㄱ..ㅇ render has NOT been visually confirmed. A Preview capture is needed; if glyphs are missing, import an OFL Korean font (e.g. Noto Sans KR) and wire hangulFont.",
+    "plan 'container: frame' realized as a RoundedRectangle light backing (border-led, near-transparent fill) + Flex/Grid content at +0.1 cm Z, not a UIKit Frame (2.0 Frame auto-shows/hides chrome, can be dragged and carries close/follow buttons — wrong for fixed desk UI). No CanvasController in 2.0.0; depth separation was done by construction with one +LAYER_Z per stacked layer.",
+    "Module roots are scene-authored by bootstrap-ui (ControlRow, LetterPicker, SoundHint + StrokeNumbers, CompletionMessage). Each module reuses scene-authored children with the stable names or creates them at runtime with those exact ASCII names: ControlRow/Content/{NextStrokeButton,ReplayButton,IWroteItButton}; LetterPicker/Content/LetterCell_0..7; SoundHint/SoundHintText; StrokeNumbers/StrokeNumber_0..3; CompletionMessage/Panel/{Backing,Content/{CompletionIcon,CompletionTextColumn/{CompletionTitle,CompletionSubtitle}}}.",
+    "HangulDeskCoachSheetLabelsUI goes on the SoundHint root. Its optional @input strokeNumbersRoot falls back to the scene object named 'StrokeNumbers'.",
+    "LetterPicker backing is 10.5 x 19.5 cm (2x4 cells of 4 cm, 0.5 cm gaps, 1 cm margin), not the planned ~9x18. At the x=-70 tilt the bottom edge stays near y=-28.7, above the desk top at y=-30.",
+    "Only the TypeScript type-check was run. No runtime run or Preview capture was made, because the modules are not attached to the scene yet (bootstrap-ui does that). The following still need checking at runtime: button label fit ('Next stroke' / 'I wrote it' + icon at textSize 34 within 5 cm), hover highlight, pinch handlers firing, Hangul glyphs, and the completion layout after showCompletion."
+  ],
+  "retries": 0,
+  "modules": [
+    {"path": "Assets/Scripts/HangulDeskCoachControlRowUI.ts", "class_name": "HangulDeskCoachControlRowUI", "root": "ControlRow",
+     "public_methods": ["setAnimating(animating: boolean): void", "setNextEnabled(enabled: boolean): void", "setReplayEnabled(enabled: boolean): void", "setWroteItEnabled(enabled: boolean): void"],
+     "events": ["onNextStroke: PublicApi<void>", "onReplay: PublicApi<void>", "onWroteIt: PublicApi<void>"]},
+    {"path": "Assets/Scripts/HangulDeskCoachLetterPickerUI.ts", "class_name": "HangulDeskCoachLetterPickerUI", "root": "LetterPicker",
+     "public_methods": ["setLetters(chars: string[]): void", "setCurrent(index: number): void", "setCompleted(index: number, done: boolean): void", "setInteractable(enabled: boolean): void"],
+     "events": ["onLetterSelected: PublicApi<{index: number, char: string}>"], "optional_inputs": ["hangulFont: Font"]},
+    {"path": "Assets/Scripts/HangulDeskCoachSheetLabelsUI.ts", "class_name": "HangulDeskCoachSheetLabelsUI", "root": "SoundHint (script) + StrokeNumbers (sibling root)",
+     "public_methods": ["setSoundHint(text: string): void", "showStrokeNumber(slot: number, label: string, worldPos: vec3): void", "hideStrokeNumber(slot: number): void", "hideAllStrokeNumbers(): void"],
+     "events": [], "optional_inputs": ["strokeNumbersRoot: SceneObject", "hangulFont: Font"]},
+    {"path": "Assets/Scripts/HangulDeskCoachCompletionUI.ts", "class_name": "HangulDeskCoachCompletionUI", "root": "CompletionMessage",
+     "public_methods": ["showCompletion(title: string, subtitle: string): void", "hideCompletion(): void", "isShown(): boolean"],
+     "events": [], "optional_inputs": ["hangulFont: Font"]}
+  ],
+  "shared_helper": "Assets/Scripts/UIKitHelpers.ts",
+  "icons_used": ["Assets/Icons/skip_next.png", "Assets/Icons/replay.png", "Assets/Icons/check.png", "Assets/Icons/check_circle.png"],
+  "text_only_fallbacks": [],
+  "ui_packages": {
+    "UIKit": {"installed_version": "SpectaclesUIKit 2.0.0 (legacy name)", "contract": "references/uikit-4.0.md", "imports_verified": true},
+    "InteractionKit": {"installed_version": "SpectaclesInteractionKit 2.0.0 (legacy name)"}
+  }
+}

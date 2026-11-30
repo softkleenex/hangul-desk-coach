@@ -1,0 +1,49 @@
+- !<AssetImportMetadata/27d4cd4e-0b9a-4d34-ae4c-fb1daa1e8722>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> ff8a4f71-5f3f-496b-833b-8dc7a3e9b14b
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> ff8a4f71-5f3f-496b-833b-8dc7a3e9b14b
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 74f7f4f3-4e29-48c3-ab3c-5ad8518553f2
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/74f7f4f3-4e29-48c3-ab3c-5ad8518553f2>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 947d8c97-a317-48cf-adef-68210d490909
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    hangulFont: false
+    strokeNumbersRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - strokeNumbersRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      hangulFont: !<reference.Font> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject strokeNumbersRoot
+    - // @input Asset.Font hangulFont

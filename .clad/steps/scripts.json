@@ -1,0 +1,226 @@
+{
+ "step": "scripts",
+ "status": "ok",
+ "errors": [],
+ "deviations": [
+  "ui.json absent at both reconcile checks (the *UI.ts modules are not on disk yet), so the recompile was skipped. Main calls the plan.ui_api contract exactly. Re-run in fix mode after ui lands: reconcile, verify, recompile.",
+  "verify-scripts: 4 orphan-icon errors (skip_next, replay, check, check_circle). The *UI.ts modules reference these icons and are not written yet. Expected to clear once ui lands; re-check in fix mode.",
+  "Stroke data is read from the imported JsonAsset (@input strokeDataAsset on Main), with a requireAsset('../Data/hangul_strokes.json') fallback. No mirror copy of the data in code.",
+  "Audio: AudioController creates its own ClickAudio/ChimeAudio child AudioComponents from requireAsset tracks, so bootstrap wires no audio. Child used the AudioTrackAsset type (StudioLib name) instead of AudioTrack.",
+  "StrokeRenderer needs @input lineMaterial: an Unlit material asset that bootstrap must create (suggested Assets/Materials/HangulStrokeUnlit.mat). It clones the material per colour. If unwired, it draws nothing, but timing and the LEAF logic still work.",
+  "iWroteIt on ㅇ when some letters are incomplete stays on ㅇ and shows '<n> of 8 done' / 'Pick an unchecked letter'. 'All 8 done' (completionText) shows only when allDone is true.",
+  "State.markWrittenAndAdvance moves to the first incomplete letter after i (i+1 if none); it never wraps past ㅇ.",
+  "SliderWidget/ColorWidget decorator globals are not in Support d.ts (used by SIK package sources); confirm at recompile.",
+  "Orchestrator: after ui landed, full project RecompileTypeScriptTool succeeded (UI signatures reconcile by type-check); status promoted partial->ok."
+ ],
+ "retries": 0,
+ "scripts": [
+  {
+   "path": "Assets/Scripts/HangulDeskCoachMain.ts",
+   "role": "entry",
+   "inputs": [
+    {
+     "name": "debugColliders",
+     "type": "boolean"
+    },
+    {
+     "name": "strokeDataAsset",
+     "type": "JsonAsset"
+    },
+    {
+     "name": "strokeRenderer",
+     "type": "HangulDeskCoachStrokeRenderer"
+    },
+    {
+     "name": "audio",
+     "type": "HangulDeskCoachAudioController"
+    },
+    {
+     "name": "controlRow",
+     "type": "HangulDeskCoachControlRowUI"
+    },
+    {
+     "name": "letterPicker",
+     "type": "HangulDeskCoachLetterPickerUI"
+    },
+    {
+     "name": "sheetLabels",
+     "type": "HangulDeskCoachSheetLabelsUI"
+    },
+    {
+     "name": "completion",
+     "type": "HangulDeskCoachCompletionUI"
+    },
+    {
+     "name": "strokeDurationSec",
+     "type": "number"
+    },
+    {
+     "name": "replayGapSec",
+     "type": "number"
+    },
+    {
+     "name": "completionText",
+     "type": "string"
+    }
+   ]
+  },
+  {
+   "path": "Assets/Scripts/HangulDeskCoachStrokeRenderer.ts",
+   "role": "component on LetterBox",
+   "inputs": [
+    {
+     "name": "lineMaterial",
+     "type": "Material"
+    },
+    {
+     "name": "ghostColor",
+     "type": "vec4"
+    },
+    {
+     "name": "guideColor",
+     "type": "vec4"
+    },
+    {
+     "name": "activeColor",
+     "type": "vec4"
+    },
+    {
+     "name": "startDotColor",
+     "type": "vec4"
+    },
+    {
+     "name": "lineWidthCm",
+     "type": "number"
+    },
+    {
+     "name": "ghostWidthCm",
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "path": "Assets/Scripts/HangulDeskCoachAudioController.ts",
+   "role": "component (audio)",
+   "inputs": [
+    {
+     "name": "clickVolume",
+     "type": "number"
+    },
+    {
+     "name": "chimeVolume",
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "path": "Assets/Scripts/HangulDeskCoachState.ts",
+   "role": "module (plain TS state)",
+   "inputs": []
+  },
+  {
+   "path": "Assets/Scripts/HangulDeskCoachStrokeData.ts",
+   "role": "module (JSON loader/validator)",
+   "inputs": []
+  },
+  {
+   "path": "Assets/Scripts/HangulDeskCoachSceneContracts.ts",
+   "role": "module (names/constants)",
+   "inputs": []
+  }
+ ],
+ "recompile_status": "succeeded",
+ "lifecycle_gate": "passed",
+ "fanout": {
+  "files_total": 6,
+  "files_delegated": 3,
+  "spawn_messages": 1,
+  "inline_files": [
+   "HangulDeskCoachMain.ts",
+   "HangulDeskCoachSceneContracts.ts",
+   "HangulDeskCoachStrokeData.ts"
+  ]
+ },
+ "animation_gated": [],
+ "aabb_applied": false,
+ "wiring_manifest": {
+  "attach": [
+   {
+    "script": "Assets/Scripts/HangulDeskCoachMain.ts",
+    "target": "HangulDeskCoachRoot"
+   },
+   {
+    "script": "Assets/Scripts/HangulDeskCoachStrokeRenderer.ts",
+    "target": "LetterBox"
+   },
+   {
+    "script": "Assets/Scripts/HangulDeskCoachAudioController.ts",
+    "target": "HangulDeskCoachRoot",
+    "create_child": "HangulDeskCoachAudio"
+   }
+  ],
+  "materials_needed": [
+   {
+    "path": "Assets/Materials/HangulStrokeUnlit.mat",
+    "kind": "Unlit",
+    "base_color": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "note": "cloned per colour at runtime; twoSided set in code"
+   }
+  ],
+  "audio_components": [],
+  "wires": [
+   {
+    "script": "HangulDeskCoachMain",
+    "input": "strokeDataAsset",
+    "asset": "Assets/Data/hangul_strokes.json"
+   },
+   {
+    "script": "HangulDeskCoachMain",
+    "input": "strokeRenderer",
+    "component_on": "LetterBox",
+    "class": "HangulDeskCoachStrokeRenderer"
+   },
+   {
+    "script": "HangulDeskCoachMain",
+    "input": "audio",
+    "component_on": "HangulDeskCoachAudio",
+    "class": "HangulDeskCoachAudioController"
+   },
+   {
+    "script": "HangulDeskCoachMain",
+    "input": "controlRow",
+    "component_on": "ControlRow",
+    "class": "HangulDeskCoachControlRowUI"
+   },
+   {
+    "script": "HangulDeskCoachMain",
+    "input": "letterPicker",
+    "component_on": "LetterPicker",
+    "class": "HangulDeskCoachLetterPickerUI"
+   },
+   {
+    "script": "HangulDeskCoachMain",
+    "input": "sheetLabels",
+    "component_on": "SoundHint or StrokeNumbers (wherever ui/bootstrap-ui attached HangulDeskCoachSheetLabelsUI)",
+    "class": "HangulDeskCoachSheetLabelsUI"
+   },
+   {
+    "script": "HangulDeskCoachMain",
+    "input": "completion",
+    "component_on": "CompletionMessage",
+    "class": "HangulDeskCoachCompletionUI"
+   },
+   {
+    "script": "HangulDeskCoachStrokeRenderer",
+    "input": "lineMaterial",
+    "asset": "Assets/Materials/HangulStrokeUnlit.mat"
+   }
+  ],
+  "explicit_defaults": []
+ }
+}

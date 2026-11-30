@@ -1,0 +1,46 @@
+- !<AssetImportMetadata/adf42752-52c6-4bd9-932e-257baf4031bb>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c69be667-e03b-4f09-aa4b-fa4e2167b517
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c69be667-e03b-4f09-aa4b-fa4e2167b517
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 76112bb6-b0a2-4f18-b337-b856eb208fcc
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/76112bb6-b0a2-4f18-b337-b856eb208fcc>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: 44687af2-4708-49d5-a9c6-c26636b00204
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    hangulFont: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - hangulFont: !<reference.Font> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Font hangulFont

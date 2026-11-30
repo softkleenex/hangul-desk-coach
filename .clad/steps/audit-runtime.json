@@ -1,0 +1,30 @@
+{
+  "step": "audit-runtime",
+  "status": "partial",
+  "errors": [
+    "Live preview is currently broken: Packages/Leaf.lspkg (built with LS 5.25, imported 22:32:50 by the preview/play-through harness, not by any build step) imports 'InteractionKit.lspkg/...' modules that do not exist in this LS 5.23 project, which ships SpectaclesInteractionKit 0.18. Project-wide TypeScript compilation has failed since 22:33:21 ('TypeScript is not compiled'), the lens reset more than 10 times in a row, and CaptureRuntimeViewTool failed twice ('AiPreviewAgent handler ... didn't respond after the preview reset')."
+  ],
+  "deviations": [
+    "Scene structure and placement were measured on the last clean run (lens start 22:31:48, all UI modules logged 'built', no errors after that point). The saved Assets/Scene.scene (mtime 22:31:51) comes from that same run.",
+    "Transient crash at 22:31:32 ('Input strokeRenderer was not provided', 'StrokeRenderer::start() Component is not yet awake', 'Rendering failed 5 times') happened during Phase-B wiring, before the 22:31:48 re-run. The saved scene has Main.strokeRenderer -> d30f45e6, so this is not a defect of the saved build.",
+    "PracticeSheet/LetterBox sits about 37 deg below eye level (y about -30, z about -40). This is outside the default preview frustum and is by design per the plan, so it is not flagged.",
+    "AiPreviewAgent Handler (AgentInspectScript) is saved in Assets/Scene.scene. It is preview-harness tooling, not a ZZProbe and not part of the plan layout. Remove it before publishing.",
+    "ThemeManager runtime component properties were not readable via QueryRuntimeSceneTool. The saved scene has _theme: SnapOS3, which is correct for the installed legacy SpectaclesUIKit.lspkg. There is one ThemeManager, at root index 3 (after Camera, Lighting and SIK, before HangulDeskCoachRoot).",
+    "No meshes in this build, so there is no aabb_cm comparison. Primitive sizes match the plan exactly: Desk 80x2x50 at (0,-31,-40), PracticeSheet 15x21 at y -29.9, Outline about 10.1x10.1 on LetterBox, ControlRow backing 19 wide with bottom y -28.7 (above the desk at -30), LetterPicker at (17,-25.4,-40) spanning x 11.75..22.25 (clear of the sheet at x <= 7.5). No coplanar overlaps.",
+    "Unverified gap: Ribbon/StartDot/StrokeNumber content appears on interaction. It was disabled at rest, could not be sized here and is left to the orchestrator's play-through. Visual corroboration capture was not obtained because the preview was broken (see errors).",
+    "Leaf.lspkg import was not caused by this build's steps. responsible_step 'init' on that issue is the nearest owner in the enum (package hygiene). The actual source is the orchestrator's play-through tooling."
+  ],
+  "retries": 1,
+  "issues": [
+    {
+      "category": "package-compile-break",
+      "severity": "hard",
+      "file": "Packages/Leaf.lspkg",
+      "detail": "Leaf.lspkg (LS 5.25, expects 'InteractionKit.lspkg') was imported into an LS 5.23 / SpectaclesInteractionKit 0.18 project. TS compile fails with TS2307 in IKHandInteractor.ts, IKBodyInteractor.ts, InteractionTracer.ts and others, plus TS2352 in ScenarioIndexDecorator.ts. Main/UI scripts cannot run until it is removed (trash Packages/Leaf.lspkg + .meta) or a 5.23-compatible version is used. Introduced by the preview harness, not by a build step.",
+      "responsible_step": "init"
+    }
+  ],
+  "runtime_log_status": "errors",
+  "scene_saved": true,
+  "debris_found": []
+}

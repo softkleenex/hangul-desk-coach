@@ -1,0 +1,31 @@
+{
+  "step": "plan-assets",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "is_authorized=unknown: treated as signed out. AI-generated models, images, and RSG tokens are unavailable until sign-in. No generated meshes/images are planned; desk (80x50 cm box), A5 sheet (15x21 cm plane), letter box outline, ghost letter, stroke guides, start dots are procedural primitives/lines built by scripts, not manifest meshes.",
+    "No music, as the brief requested (utility/learning lens)."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean, minimal, flat, realistic scale",
+    "palette": "light warm-white paper, pale grey ghost letter, soft cyan glow for the active stroke, light amber accent for the start dot and number, mint green for check marks; light colours only, additive display",
+    "mood": "calm, focused, encouraging"
+  },
+  "assets": [
+    { "type": "icon", "name": "skip_next", "description": "'Next stroke' button icon" },
+    { "type": "icon", "name": "replay", "description": "'Replay' button icon" },
+    { "type": "icon", "name": "check", "description": "'I wrote it' button icon" },
+    { "type": "icon", "name": "check_circle", "description": "completed-letter check mark on a letter picker cell, and the 'All 8 done' message" },
+    { "type": "sfx", "name": "Chime", "description": "short bright two-note success chime, soft bell/marimba, about 0.6 seconds, gentle not loud" },
+    { "type": "sfx", "name": "ButtonClick", "description": "very short soft UI tick for button and letter-picker pinches, under 0.1 seconds" },
+    { "type": "ui", "name": "HangulDeskCoachUI", "description": "Light-text desk UI. Everything sits on or near the virtual desk. Buttons at least 4 cm wide, highlight on hover, dim while a stroke animates. No dark fills.", "elements": [
+      { "element": "button-row", "name": "controlRow", "description": "Short row of three buttons standing just behind the far edge of the sheet, tilted toward the user. Each button is at least 4 cm wide. 'Next stroke' (skip_next) and 'Replay' (replay) dim during stroke animation. 'I wrote it' (check) stays dim until the last stroke is shown, then lights up.", "labels": ["Next stroke", "Replay", "I wrote it"], "container": "frame" },
+      { "element": "hud-panel", "name": "letterPicker", "description": "Narrow strip lying on the desk to the right of the sheet, facing up and toward the user. 8 pinchable letter cells (2 columns x 4 rows or 1 x 8). Each cell shows a large consonant, highlights on hover, marks the current letter, and shows a check_circle when done.", "labels": ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ"], "container": "frame" },
+      { "element": "label", "name": "soundHint", "description": "Small light text lying on the sheet under the letter box. It shows the current letter, its name, and its sound from the stroke data.", "labels": ["ㄱ giyeok (g/k)", "ㅇ ieung (silent/ng)"], "container": "none" },
+      { "element": "label", "name": "strokeNumber", "description": "Small light-amber number shown at each stroke's start dot on the sheet, one per stroke, pooled up to 4", "labels": ["1", "2", "3", "4"], "container": "none" },
+      { "element": "dialog", "name": "completionMessage", "description": "Small message that appears above the letter box after 'I wrote it' on the last letter. It starts hidden and uses the check_circle icon.", "labels": ["All 8 done", "Great work!"], "container": "frame" }
+    ]}
+  ]
+}

@@ -1,0 +1,76 @@
+- !<AssetImportMetadata/20c3be22-9850-4760-b032-61012ba53ae3>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> f8e2d995-e2ec-47b7-a7f5-dbc5411d8262
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> f8e2d995-e2ec-47b7-a7f5-dbc5411d8262
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> d9e9cf36-1305-4596-8967-e238fd5810af
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/d9e9cf36-1305-4596-8967-e238fd5810af>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  ComponentUid: aef32bbb-bd7c-4f97-97dc-b349b0ca3a08
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audio: false
+    completion: false
+    completionText: false
+    controlRow: false
+    debugColliders: false
+    letterPicker: false
+    replayGapSec: false
+    sheetLabels: false
+    strokeDataAsset: false
+    strokeDurationSec: false
+    strokeRenderer: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - debugColliders: false
+      strokeDataAsset: !<reference.JsonAsset> 00000000-0000-0000-0000-000000000000
+      strokeRenderer: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      controlRow: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      letterPicker: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      sheetLabels: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      completion: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      strokeDurationSec: !<float> 1.000000
+      replayGapSec: 0.200000
+      completionText: All 8 done
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input bool debugColliders
+    - // @input Asset.JsonAsset strokeDataAsset
+    - // @input AssignableType_1 strokeRenderer
+    - // @input AssignableType_2 audio
+    - // @input AssignableType_3 controlRow
+    - // @input AssignableType_4 letterPicker
+    - // @input AssignableType_5 sheetLabels
+    - // @input AssignableType_6 completion
+    - '// @input float strokeDurationSec = 1 {"widget":"slider", "min":0.3, "max":3, "step":0.05}'
+    - '// @input float replayGapSec = 0.2 {"widget":"slider", "min":0, "max":1, "step":0.05}'
+    - '// @input string completionText = "All 8 done"'

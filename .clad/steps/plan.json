@@ -1,0 +1,139 @@
+{
+  "step": "plan",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "is_authorized=unknown: treated as signed out (carried from plan-assets). AI-generated models, images, and RSG tokens are unavailable until sign-in; none are planned.",
+    "Visibility risk: the brief puts the sheet 40 cm ahead and 30 cm below the eyes (~37 deg below the eye line). The default SPECS preview frustum ends ~24 deg below horizontal, so with an unpitched head the sheet sits below the frame. Layout follows the brief exactly; bootstrap must check it, and the preview or recording must start with the head pitched ~30 deg down (or the user drags the view down). All content is under HangulDeskCoachRoot at the identity pose, so the whole desk can be moved in one edit.",
+    "Letter picker at x=+17 cm, z=-40 is ~23 deg to the right, at the edge of the horizontal FOV. The brief accepts this (Risks section).",
+    "Font risk: picker cells, sound hint and completion text show Hangul (ㄱ..ㅇ). The ui step must use a font with Hangul jamo glyphs (font-selector; an OFL Korean font such as Noto Sans KR) and confirm it renders. The ghost letter and strokes are procedural geometry, so they don't depend on the font.",
+    "Desk and PracticeSheet are authored by bootstrap as named SceneObjects with built-in box/plane primitive meshes (the brief says to keep stand-ins obvious in the scene). The letter-box outline, ghost letter, stroke guides and start dots are built at runtime by HangulDeskCoachStrokeRenderer (MeshBuilder ribbons). No manifest meshes; plan-assets is unchanged.",
+    "plan-assets declares one ui asset, HangulDeskCoachUI. Its 5 elements are split across 4 UI modules by surface (ControlRow, LetterPicker, SheetLabels = soundHint + strokeNumber pool, Completion). Asset names and element names are unchanged."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean, minimal, flat, realistic scale",
+    "palette": "light warm-white paper, pale grey ghost letter, soft cyan glow for the active stroke, light amber accent for the start dot and number, mint green for check marks; light colours only, additive display",
+    "mood": "calm, focused, encouraging"
+  },
+  "assets": [
+    { "type": "icon", "name": "skip_next", "description": "'Next stroke' button icon" },
+    { "type": "icon", "name": "replay", "description": "'Replay' button icon" },
+    { "type": "icon", "name": "check", "description": "'I wrote it' button icon" },
+    { "type": "icon", "name": "check_circle", "description": "completed-letter check mark on a letter picker cell, and the 'All 8 done' message" },
+    { "type": "sfx", "name": "Chime", "description": "short bright two-note success chime, soft bell/marimba, about 0.6 seconds, gentle not loud" },
+    { "type": "sfx", "name": "ButtonClick", "description": "very short soft UI tick for button and letter-picker pinches, under 0.1 seconds" },
+    { "type": "ui", "name": "HangulDeskCoachUI", "description": "Light-text desk UI. Everything sits on or near the virtual desk. Buttons at least 4 cm wide, highlight on hover, dim while a stroke animates. No dark fills.", "elements": [
+      { "element": "button-row", "name": "controlRow", "description": "Short row of three buttons standing just behind the far edge of the sheet, tilted toward the user. Each button is at least 4 cm wide. 'Next stroke' (skip_next) and 'Replay' (replay) dim during stroke animation. 'I wrote it' (check) stays dim until the last stroke is shown, then lights up.", "labels": ["Next stroke", "Replay", "I wrote it"], "container": "frame" },
+      { "element": "hud-panel", "name": "letterPicker", "description": "Narrow strip lying on the desk to the right of the sheet, facing up and toward the user. 8 pinchable letter cells (2 columns x 4 rows or 1 x 8). Each cell shows a large consonant, highlights on hover, marks the current letter, and shows a check_circle when done.", "labels": ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ"], "container": "frame" },
+      { "element": "label", "name": "soundHint", "description": "Small light text lying on the sheet under the letter box. It shows the current letter, its name, and its sound from the stroke data.", "labels": ["ㄱ giyeok (g/k)", "ㅇ ieung (silent/ng)"], "container": "none" },
+      { "element": "label", "name": "strokeNumber", "description": "Small light-amber number shown at each stroke's start dot on the sheet, one per stroke, pooled up to 4", "labels": ["1", "2", "3", "4"], "container": "none" },
+      { "element": "dialog", "name": "completionMessage", "description": "Small message that appears above the letter box after 'I wrote it' on the last letter. It starts hidden and uses the check_circle icon.", "labels": ["All 8 done", "Great work!"], "container": "frame" }
+    ]}
+  ],
+  "spatial_layout": [
+    { "name": "HangulDeskCoachRoot", "position_cm": {"x": 0, "y": 0, "z": 0}, "size_cm": {"x": 0, "y": 0, "z": 0}, "frame": "world, scene root, identity pose; carries HangulDeskCoachMain. Every child local position equals its world position" },
+    { "name": "Desk", "position_cm": {"x": 0, "y": -31, "z": -40}, "size_cm": {"x": 80, "y": 2, "z": 50}, "frame": "world; centered box primitive, TOP FACE y=-30; spans x -40..40, z -15..-65; light warm grey, not dark" },
+    { "name": "PracticeSheet", "position_cm": {"x": 0, "y": -29.9, "z": -40}, "size_cm": {"x": 15, "y": 0, "z": 21}, "frame": "world; plane lying face-up (normal +Y), on Desk; spans x -7.5..7.5, z -50.5..-29.5; warm-white", "relation": "on Desk (footprint 15x21 < 80x50)" },
+    { "name": "LetterBox", "position_cm": {"x": 0, "y": -29.86, "z": -42}, "size_cm": {"x": 10, "y": 0, "z": 10}, "frame": "world; flat on the sheet, spans x -5..5, z -47..-37. Root for the runtime outline, ghost, guides, start dots. Data mapping: x=-5+u*10, z=-47+v*10 (data y-down maps to +z, toward the user)", "relation": "on PracticeSheet" },
+    { "name": "SoundHint", "position_cm": {"x": 0, "y": -29.84, "z": -34.5}, "size_cm": {"x": 12, "y": 0, "z": 2}, "frame": "world; text lying flat, rotation x=-90 (readable from the user), under the letter box (toward the user)", "relation": "on PracticeSheet, near LetterBox (2.5 cm gap)" },
+    { "name": "StrokeNumbers", "position_cm": {"x": 0, "y": -29.83, "z": -42}, "size_cm": {"x": 10, "y": 0, "z": 10}, "frame": "world; pool root of 4 flat labels, each placed by script 0.7 cm up-left (-x,-z) of its stroke's start dot", "relation": "on LetterBox" },
+    { "name": "ControlRow", "position_cm": {"x": 0, "y": -26, "z": -54}, "size_cm": {"x": 19, "y": 5, "z": 1}, "frame": "world; standing, rotation x=-26 deg (faces the eye at the origin); inner 3 buttons of 5x4 cm with 1 cm gaps; full frame about 27x13 with the default 4 cm margins, so use a 1 cm margin to keep the bottom edge above the desk top y=-30", "relation": "near PracticeSheet far edge (z -50.5, 3.5 cm gap); far from LetterPicker" },
+    { "name": "NextStrokeButton", "position_cm": {"x": -6, "y": -26, "z": -54}, "size_cm": {"x": 5, "y": 4, "z": 1}, "frame": "world; child of ControlRow" },
+    { "name": "ReplayButton", "position_cm": {"x": 0, "y": -26, "z": -54}, "size_cm": {"x": 5, "y": 4, "z": 1}, "frame": "world; child of ControlRow" },
+    { "name": "IWroteItButton", "position_cm": {"x": 6, "y": -26, "z": -54}, "size_cm": {"x": 5, "y": 4, "z": 1}, "frame": "world; child of ControlRow" },
+    { "name": "LetterPicker", "position_cm": {"x": 17, "y": -25.4, "z": -40}, "size_cm": {"x": 9, "y": 18, "z": 1}, "frame": "world; rotation x=-70 deg (lying mostly face-up, tilted toward the user); inner 2 cols x 4 rows of 4x4 cm cells, 0.5 cm gaps, 1 cm margin, so it clears the sheet's right edge x=7.5 and the desk top", "relation": "on Desk, right of PracticeSheet (>=5 cm gap)" },
+    { "name": "LetterCell_0..LetterCell_7", "position_cm": {"x": 17, "y": -25.4, "z": -40}, "size_cm": {"x": 4, "y": 4, "z": 1}, "frame": "world; children of LetterPicker, row-major in data order 0=ㄱ 1=ㄴ 2=ㄷ 3=ㄹ 4=ㅁ 5=ㅂ 6=ㅅ 7=ㅇ; ASCII names for LEAF" },
+    { "name": "CompletionMessage", "position_cm": {"x": 0, "y": -26.5, "z": -42}, "size_cm": {"x": 14, "y": 5, "z": 1}, "frame": "world; overlay slot 3.4 cm above the LetterBox, rotation x=-45 deg; stays below the eye-to-ControlRow sight line (y about -21 at z=-42), so the buttons stay visible; starts hidden", "relation": "on/over LetterBox (overlay depth slot)" }
+  ],
+  "script_plan": {
+    "files": [
+      "Assets/Scripts/HangulDeskCoachMain.ts",
+      "Assets/Scripts/HangulDeskCoachState.ts",
+      "Assets/Scripts/HangulDeskCoachStrokeData.ts",
+      "Assets/Scripts/HangulDeskCoachStrokeRenderer.ts",
+      "Assets/Scripts/HangulDeskCoachAudioController.ts",
+      "Assets/Scripts/HangulDeskCoachSceneContracts.ts",
+      "Assets/Scripts/HangulDeskCoachControlRowUI.ts",
+      "Assets/Scripts/HangulDeskCoachLetterPickerUI.ts",
+      "Assets/Scripts/HangulDeskCoachSheetLabelsUI.ts",
+      "Assets/Scripts/HangulDeskCoachCompletionUI.ts"
+    ],
+    "ownership": {
+      "HangulDeskCoachMain.ts": "@component on HangulDeskCoachRoot. Orchestrates: wires UI events to State, drives the renderer and audio, and pushes state to the UI. Public API for LEAF: nextStroke(): boolean; replay(): void; selectLetter(indexOrChar: number|string): boolean; iWroteIt(): boolean. Readable: currentLetterIndex, currentLetterChar, shownStrokeCount, strokeCount, isAnimating, completed: boolean[], allDone, chimePlayCount, lastAction. Calls are ignored while isAnimating, except selectLetter, which cancels the animation.",
+      "HangulDeskCoachState.ts": "Plain TS, no scene access. Only owner of currentLetterIndex, shownStrokeCount, completed[], allDone. Transitions: advanceStroke, resetStrokes, select, markWrittenAndAdvance (on the last letter it stays on ㅇ and sets allDone once all 8 are complete; if letters are still incomplete it goes to the next incomplete one; never wraps past ㅇ).",
+      "HangulDeskCoachStrokeData.ts": "Loads Assets/Data/hangul_strokes.json (the source of truth) and validates it into typed letters {char,name,sound,strokes:number[][][]}. Prefer an @input on the imported JSON asset in Main. If Lens Studio cannot import that JSON as a readable asset, the scripts step emits a generated verbatim mirror with a header naming the JSON as its source. formatSoundHint(letter) returns e.g. 'ㄱ giyeok (g/k)'.",
+      "HangulDeskCoachStrokeRenderer.ts": "@component on LetterBox. Builds the box outline, the ghost letter (all strokes, faint grey, wider), guide ribbons and start dots with MeshBuilder, using the normalized-to-box mapping. animateStroke(i, durationSec, onDone) grows ribbon i along arc length from its first point to its last. setActive(i) makes stroke i brighter and dims the earlier strokes to guides. clearGuides(). getStartDotWorldPos(i): vec3. It owns no state.",
+      "HangulDeskCoachAudioController.ts": "playClick() and playChime(). Holds the AudioComponent refs for the ButtonClick and Chime sfx.",
+      "HangulDeskCoachSceneContracts.ts": "Stable SceneObject names: HangulDeskCoachRoot, Desk, PracticeSheet, LetterBox, ControlRow, NextStrokeButton, ReplayButton, IWroteItButton, LetterPicker, LetterCell_0..7, SoundHint, StrokeNumbers, CompletionMessage. Shared constants for the asset paths and the y layers (ghost -29.88, guides -29.86, active -29.85, dots -29.84, numbers -29.83).",
+      "HangulDeskCoachControlRowUI.ts": "UIKit button row (SIK-interactable, hover highlight). Passive view.",
+      "HangulDeskCoachLetterPickerUI.ts": "UIKit 2x4 grid of letter cells with current-letter marker and check_circle per completed cell. Passive view.",
+      "HangulDeskCoachSheetLabelsUI.ts": "Flat sound-hint label plus a pool of 4 stroke-number labels positioned by Main. Passive view.",
+      "HangulDeskCoachCompletionUI.ts": "Hidden-by-default completion dialog with the check_circle icon. Passive view."
+    },
+    "flow": "Start: State selects index 0 (ㄱ). The renderer draws the outline and ghost, SheetLabels shows the sound hint, and buttons read Next=on, Replay=on, IWroteIt=dim. nextStroke: if shown<count, set isAnimating; ControlRow.setAnimating(true); place the stroke number at its start dot; animateStroke over strokeDurationSec; on done: shown++, setAnimating(false), IWroteIt enabled when shown==count. replay: clearGuides, shown=0, then animate all strokes in sequence. selectLetter: click, reset, rebuild the ghost. iWroteIt (only when shown==count): chime, completed[i]=true, picker check, load the next letter or show completion on ㅇ.",
+    "exposure_plan": {
+      "HangulDeskCoachMain": ["strokeDurationSec slider 0.3..3, default 1.0", "replayGapSec slider 0..1, default 0.2", "completionText string 'All 8 done'"],
+      "HangulDeskCoachStrokeRenderer": ["ghostColor vec4 pale grey (0.55,0.55,0.55,1)", "guideColor vec4 soft cyan dim (0.35,0.7,0.8,1)", "activeColor vec4 bright cyan (0.5,0.95,1,1)", "startDotColor vec4 light amber (1,0.8,0.4,1)", "lineWidthCm slider 0.15..1, default 0.35", "ghostWidthCm slider 0.3..1.5, default 0.9"],
+      "HangulDeskCoachAudioController": ["clickVolume slider 0..1, default 0.5", "chimeVolume slider 0..1, default 0.8"]
+    },
+    "leaf_hooks": "Done criteria: 1 = Main.currentLetterChar=='ㄱ' plus the PracticeSheet transform and scale (15x21, normal +Y, below and in front of the camera). 2 = pinch NextStrokeButton, then isAnimating true, then shownStrokeCount 1 and the stroke-number label at getStartDotWorldPos(0). 3 = pinch ReplayButton, then shownStrokeCount resets to 0 and climbs to strokeCount. 4 = pinch LetterCell_4, then currentLetterChar 'ㅁ' and strokeCount 3, then 3x Next gives shownStrokeCount 3. 5 = after the last stroke, pinch IWroteItButton, then chimePlayCount+1, completed[i] true, and currentLetterIndex i+1."
+  },
+  "ui_api": [
+    {
+      "path": "Assets/Scripts/HangulDeskCoachControlRowUI.ts",
+      "class_name": "HangulDeskCoachControlRowUI",
+      "root": "ControlRow (buttons: NextStrokeButton, ReplayButton, IWroteItButton)",
+      "public_methods": [
+        "setAnimating(animating: boolean): void",
+        "setNextEnabled(enabled: boolean): void",
+        "setReplayEnabled(enabled: boolean): void",
+        "setWroteItEnabled(enabled: boolean): void"
+      ],
+      "events": [
+        "onNextStroke: PublicApi<void>",
+        "onReplay: PublicApi<void>",
+        "onWroteIt: PublicApi<void>"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/HangulDeskCoachLetterPickerUI.ts",
+      "class_name": "HangulDeskCoachLetterPickerUI",
+      "root": "LetterPicker (cells: LetterCell_0..LetterCell_7)",
+      "public_methods": [
+        "setLetters(chars: string[]): void",
+        "setCurrent(index: number): void",
+        "setCompleted(index: number, done: boolean): void",
+        "setInteractable(enabled: boolean): void"
+      ],
+      "events": [
+        "onLetterSelected: PublicApi<{index: number, char: string}>"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/HangulDeskCoachSheetLabelsUI.ts",
+      "class_name": "HangulDeskCoachSheetLabelsUI",
+      "root": "SoundHint and StrokeNumbers (two roots)",
+      "public_methods": [
+        "setSoundHint(text: string): void",
+        "showStrokeNumber(slot: number, label: string, worldPos: vec3): void",
+        "hideStrokeNumber(slot: number): void",
+        "hideAllStrokeNumbers(): void"
+      ],
+      "events": []
+    },
+    {
+      "path": "Assets/Scripts/HangulDeskCoachCompletionUI.ts",
+      "class_name": "HangulDeskCoachCompletionUI",
+      "root": "CompletionMessage",
+      "public_methods": [
+        "showCompletion(title: string, subtitle: string): void",
+        "hideCompletion(): void",
+        "isShown(): boolean"
+      ],
+      "events": []
+    }
+  ],
+  "music_included": false
+}

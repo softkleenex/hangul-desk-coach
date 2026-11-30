@@ -1,0 +1,1 @@
+{"path": "Assets/Scripts/HangulDeskCoachState.ts", "role": "Plain TS lesson-progress model (not a component, no scene access): sole owner of currentLetterIndex, shownStrokeCount, completed[], allDone", "inputs": [], "exports": ["HangulDeskCoachState", "WrittenResult"], "concerns": "none"}
